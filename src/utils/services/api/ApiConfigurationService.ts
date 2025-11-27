@@ -85,7 +85,8 @@ export class ApiConfigurationService {
 
       if (status === 401) {
         console.error("Unauthorized! Redirecting to login...");
-        window.location.href = "https://laveosa.github.io/shelfie/auth";
+        window.location.href =
+          "https://IgorChechelnitskiy.github.io/shelfie/auth";
       } else {
         console.error(`Error ${status}: ${message}`);
       }
