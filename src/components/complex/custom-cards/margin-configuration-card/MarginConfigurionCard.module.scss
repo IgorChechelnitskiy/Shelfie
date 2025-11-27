@@ -1,0 +1,20 @@
+@use "@/styles/variables" as vars;
+
+.marginConfigurationCard {
+  .marginConfigurationCardContent {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+
+    .marginConfigurationCardForm {
+      overflow: auto;
+
+      &::-webkit-scrollbar {
+        width: 6px;
+        height: 10px;
+        background: white;
+      }
+    }
+  }
+}

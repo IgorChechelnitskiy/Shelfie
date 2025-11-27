@@ -1,0 +1,100 @@
+@use "@/styles/variables" as vars;
+
+.supplierCard {
+  .supplierCardContent {
+    height: calc(100vh - 253px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    .purchaseBlock {
+      display: flex;
+      flex-direction: column;
+      gap: vars.$paddingStandard;
+
+      .noSelectedSupplier {
+        display: flex;
+        gap: 10px;
+
+        .noSelectedSupplierText {
+          text-wrap: auto;
+        }
+      }
+
+      .selectedSupplier {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+
+        .selectedSupplierDetails {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: vars.$paddingStandard;
+
+          .supplierPhoto {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100px;
+            height: 52px;
+
+            img {
+              width: 48px;
+              height: 48px;
+              border-radius: 5px;
+            }
+          }
+
+          .supplierDesc {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+
+            .supplierNameTooltip {
+              max-width: 150px;
+              overflow: hidden;
+              text-overflow: ellipsis;
+              white-space: nowrap;
+
+              .supplierName {
+                font-weight: 700;
+              }
+            }
+
+            .deletedSupplier {
+              opacity: 0.5;
+            }
+
+            .twoLineEllipsis {
+              display: -webkit-box;
+              -webkit-line-clamp: 2;
+              -webkit-box-orient: vertical;
+              overflow: hidden;
+              text-overflow: ellipsis;
+              max-width: 150px;
+              white-space: normal;
+            }
+          }
+        }
+
+        .deletedSupplierBlock {
+          border: 1px solid #ff7061;
+          border-radius: 5px;
+          background: #ffe9e6;
+          padding: 5px;
+
+          .deletedSupplierText {
+            color: #ef4343;
+          }
+        }
+      }
+
+      .purchaseButtonBlock {
+        display: flex;
+        justify-content: space-between;
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+.photosCard {
+  .photosCardContent {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    .managePhotosBlock {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+  }
+}

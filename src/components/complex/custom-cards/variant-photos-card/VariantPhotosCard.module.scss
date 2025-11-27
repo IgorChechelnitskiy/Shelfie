@@ -1,0 +1,30 @@
+@use "@/styles/variables" as vars;
+
+.variantPhotosCard {
+  .variantPhotosCardContent {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    label {
+      padding: 5px 20px;
+    }
+
+    .managePhotos {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+
+      .managePhotosTitle {
+        text-align: center;
+      }
+
+      .managePhotosGrid {
+        .variantPhotosText {
+          width: 100%;
+          text-align: center;
+        }
+      }
+    }
+  }
+}

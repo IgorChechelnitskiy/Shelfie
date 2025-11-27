@@ -1,0 +1,15 @@
+@use "@/styles/variables" as vars;
+
+.customerConfigurationFormCard {
+  .customerCardContent {
+    height: calc(100vh - 270px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  *:focus {
+    box-shadow: none;
+  }
+
+} 

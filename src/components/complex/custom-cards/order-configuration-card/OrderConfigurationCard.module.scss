@@ -1,0 +1,111 @@
+.orderConfigurationCard {
+  .orderConfigurationCardContent {
+    height: calc(100vh - 252px);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-bottom: 20px;
+
+    .orderConfigurationCardItem {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+
+      span:first-child {
+        width: 55%;
+      }
+    }
+
+    .customerInfo {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+
+      .customerInfoAvatarBlock {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        .avatarImage {
+          $avatarSize: 45px;
+          min-width: $avatarSize;
+          max-width: $avatarSize;
+          min-height: $avatarSize;
+          max-height: $avatarSize;
+          border-radius: 100%;
+          border: 0.5px solid lightgray;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          img {
+            width: 100%;
+            min-width: 66px;
+          }
+        }
+
+        .avatarInitials {
+          width: 40px;
+          height: 40px;
+          background-color: #ececec;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: #555;
+          font-weight: 600;
+          font-size: 16px;
+          user-select: none;
+        }
+      }
+    }
+
+    .orderDiscountsGridWrapper {
+      position: relative;
+      margin-bottom: 30px;
+
+      .orderDiscountsGrid {
+      }
+    }
+
+    .gridFooter {
+      position: absolute;
+      width: 100%;
+      height: 30px;
+      left: 0;
+      bottom: -28px;
+      border-bottom-left-radius: 5px;
+      border-bottom-right-radius: 5px;
+      background-color: #f4f4f5;
+
+      .gridFooterItems {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding: 3px 10px;
+
+        .gridFooterItem {
+          width: 50%;
+          font-weight: 600;
+        }
+      }
+    }
+
+    .orderSummaryItems {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+
+      .orderSummaryItem {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 20px;
+
+        span:first-child {
+          width: 70%;
+        }
+      }
+    }
+  }
+}

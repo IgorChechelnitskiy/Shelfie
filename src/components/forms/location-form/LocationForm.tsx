@@ -1,0 +1,173 @@
+import React, { JSX } from "react";
+
+import { Plus, ImagePlus } from "lucide-react";
+
+import cs from "./LocationForm.module.scss";
+import SheForm from "@/components/complex/she-form/SheForm.tsx";
+import SheInput from "@/components/primitive/she-input/SheInput.tsx";
+import SheSelect from "@/components/primitive/she-select/SheSelect.tsx";
+import SheFormField from "@/components/complex/she-form/components/she-form-field/SheFormField.tsx";
+import SheButton from "@/components/primitive/she-button/SheButton.tsx";
+import useAppForm from "@/utils/hooks/useAppForm.ts";
+import locationFormScheme from "@/utils/validation/schemes/LocationFormScheme.ts";
+import { ILocationForm } from "@/const/interfaces/forms/ILocationForm.ts";
+import {
+  LocationModel,
+  LocationModelDefault,
+} from "@/const/models/LocationModel.ts";
+
+export default function LocationForm({
+  isLoading,
+  data,
+  countryCodes,
+  onChange,
+  onSubmit,
+  onCancel,
+  onAction,
+}: ILocationForm): JSX.Element {
+  // ==================================================================== UTILITIES
+  const { form } = useAppForm<LocationModel>({
+    values: data,
+    defaultValues: LocationModelDefault,
+    scheme: locationFormScheme,
+  });
+  const slots = Array.from({ length: 6 }, (_, i) => data?.photos?.[i] || null);
+
+  // ==================================================================== LAYOUT
+  return (
+    <SheForm<LocationModel>
+      isLoading={isLoading}
+      className={cs.locationForm}
+      form={form}
+      hidePrimaryBtn={!!data?.locationId}
+      hideSecondaryBtn={!!data?.locationId}
+      footerClassName={cs.cardFooter}
+      primaryBtnTitle="Create Location"
+      primaryBtnProps={{
+        icon: Plus,
+        variant: "info",
+      }}
+      onChange={onChange}
+      onSubmit={onSubmit}
+      onCancel={onCancel}
+    >
+      <SheFormField
+        name="locationName"
+        render={({ field }) => (
+          <SheInput
+            value={field.value}
+            label={"Location Name"}
+            placeholder={"enter location name..."}
+            fullWidth
+          />
+        )}
+      />
+      <div className={cs.locationFormImageBlock}>
+        <div className={cs.imageBlockTitle}>
+          <span className="she-title">Location Photos</span>
+          <SheButton
+            value="Manage Photos"
+            icon={ImagePlus}
+            variant="secondary"
+            onClick={() => onAction("manageLocationPhotos")}
+          />
+        </div>
+        <div className={cs.imagesBlockGrid}>
+          {slots.map((img, index) => (
+            <div key={index} className={cs.imagesBlockGridItem}>
+              {img ? (
+                <img
+                  src={img.thumbnailUrl}
+                  alt={`image-${index}`}
+                  className={cs.image}
+                />
+              ) : (
+                <div></div>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+      <SheFormField
+        name="addressLine1"
+        render={({ field }) => (
+          <SheInput
+            value={field.value}
+            label="Address Line 1"
+            labelTransKey="AddressForm.Labels.AddressLine1"
+            placeholder="Enter address line 1..."
+            placeholderTransKey="AddressForm.Placeholders.AddressLine1"
+            fullWidth
+          />
+        )}
+      />
+      <SheFormField
+        name="addressLine2"
+        render={({ field }) => (
+          <SheInput
+            value={field.value}
+            label="Address Line 2"
+            labelTransKey="AddressForm.Labels.AddressLine2"
+            placeholder="Enter address line 2..."
+            placeholderTransKey="AddressForm.Placeholders.AddressLine2"
+            fullWidth
+          />
+        )}
+      />
+      <SheFormField
+        name="city"
+        render={({ field }) => (
+          <SheInput
+            value={field.value}
+            label="City"
+            labelTransKey="AddressForm.Labels.City"
+            placeholder="Enter city..."
+            placeholderTransKey="AddressForm.Placeholders.City"
+            fullWidth
+          />
+        )}
+      />
+      <SheFormField
+        name="state"
+        render={({ field }) => (
+          <SheInput
+            value={field.value}
+            label="State"
+            labelTransKey="AddressForm.Labels.State"
+            placeholder="Enter state..."
+            placeholderTransKey="AddressForm.Placeholders.State"
+            fullWidth
+          />
+        )}
+      />
+      <SheFormField
+        name="postCode"
+        render={({ field }) => (
+          <SheInput
+            value={field.value}
+            label="Postal Code"
+            labelTransKey="AddressForm.Labels.PostalCode"
+            placeholder="Enter postal code..."
+            placeholderTransKey="AddressForm.Placeholders.PostalCode"
+            fullWidth
+          />
+        )}
+      />
+      <SheFormField
+        name="countryId"
+        render={({ field }) => (
+          <SheSelect
+            selected={field.value}
+            items={countryCodes}
+            label="Country"
+            labelTransKey="AddressForm.Labels.Country"
+            placeholder="Choose country..."
+            placeholderTransKey="AddressForm.Placeholders.Country"
+            hideFirstOption
+            fullWidth
+          />
+        )}
+      />
+    </SheForm>
+  );
+}

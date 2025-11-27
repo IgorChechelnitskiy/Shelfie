@@ -1,0 +1,44 @@
+:global(div[data-radix-popper-content-wrapper]) {
+  > div[role="listbox"] {
+    overflow: visible;
+
+    > div[role="presentation"] {
+      div[role="option"].sheSelectItem {
+        padding: 0;
+
+        &.sheShowSelectIcon {
+          padding-left: 32px;
+
+          > span {
+            &:nth-child(1) {
+              display: flex;
+            }
+          }
+        }
+
+        .sheSelectItemOption {
+          background: transparent;
+          min-height: 42px;
+          padding: 8px 6px;
+        }
+
+        // ------  selected
+        &[data-state="checked"] {
+          background-color: #f5f5f5;
+        }
+
+        > span {
+          // ------  select icon
+          &:nth-child(1) {
+            display: none;
+          }
+
+          // ------  select context
+          &:nth-child(2) {
+            flex-grow: 1;
+          }
+        }
+      }
+    }
+  }
+}

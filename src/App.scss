@@ -1,0 +1,196 @@
+@use "@/styles/variables" as vars;
+
+#ShelfieAppWrapper {
+  min-height: 100vh;
+
+  .applicationContentWrapper {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+}
+
+/*// ========================================================================== CUSTOM*/
+
+body {
+  padding: 0;
+  margin: 0;
+  min-height: 100vh;
+  outline: none;
+  box-sizing: border-box;
+
+  * {
+    outline: none !important;
+    box-sizing: border-box !important;
+  }
+
+  .focus\:ring-offset-2:focus {
+    --tw-ring-offset-width: 0;
+    --tw-ring-color: transparant;
+  }
+}
+
+/*// -------------------------------------------------------------------------- TEXT*/
+
+.she-text {
+  color: vars.$textColor;
+  line-height: normal;
+  font-size: vars.$fontSizeText;
+  font-weight: 400;
+  letter-spacing: normal;
+}
+
+.she-placeholder {
+  @extend .she-text;
+  color: vars.$placeholderColor;
+}
+
+.she-title {
+  @extend .she-text;
+  color: vars.$titleColor;
+  font-size: vars.$fontSizeTitle;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.she-subtext {
+  @extend .she-text;
+  color: vars.$subtextColor;
+  font-size: vars.$fontSizeSubtext;
+}
+
+.she-text-link {
+  @extend .she-text;
+  //font-size: vars.$fontSizeSubtext;
+  color: vars.$textLinkColor;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.she-text-error {
+  @extend .she-text;
+  color: vars.$colorRed;
+  font-size: vars.$fontSizeSubtext;
+}
+
+/*// -------------------------------------------------------------------------- TOTAL*/
+
+.hide {
+  display: none !important;
+}
+
+.disabled {
+  pointer-events: none !important;
+  opacity: 0.6 !important;
+
+  * {
+    pointer-events: none !important;
+  }
+}
+
+.no-clickable {
+  pointer-events: none !important;
+}
+
+.divider {
+  position: relative;
+  width: 100%;
+  height: 0;
+  display: flex;
+  flex-grow: 1;
+  border: 1px solid vars.$colorMedium;
+  border-radius: 20px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+.cut-text {
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/*// -------------------------------------------------------------------------- SCROLL*/
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar:hover {
+}
+
+::-webkit-scrollbar-track {
+  box-shadow: inset 0 0 8px lightgray;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d9d9d9;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+}
+
+/*// -------------------------------------------------------------------------- CONTENT PAGE*/
+
+.contentPage {
+  $appHeaderHeight: vars.$appHeaderHeight;
+  min-height: calc(100vh - $appHeaderHeight);
+  max-height: calc(100vh - $appHeaderHeight);
+  max-width: calc(100vw - 48px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+
+  // section main wrapper
+  > div {
+    min-height: calc(100vh - $appHeaderHeight);
+    // page main wrapper
+    > div {
+      min-height: calc(100vh - $appHeaderHeight);
+    }
+  }
+}
+
+.sidebar-open {
+  .contentPage {
+    max-width: calc(100vw - 256px);
+  }
+}
+
+.mobile-view {
+  .contentPage {
+    max-width: none;
+  }
+}
+
+/*// -------------------------------------------------------------------------- SELECT LIST*/
+
+div[data-radix-popper-content-wrapper] {
+  > div[role="listbox"] {
+    .scroll-options-button {
+      display: none;
+    }
+
+    > div[role="presentation"] {
+      > div[role="option"] {
+        > span {
+          > div {
+            // place to add style for select items global
+          }
+        }
+      }
+    }
+  }
+}
+
+// ======================================================== CALENDAR
+
+div[data-radix-popper-content-wrapper] {
+  > [role="dialog"] {
+    padding: 0;
+    width: fit-content;
+  }
+}
